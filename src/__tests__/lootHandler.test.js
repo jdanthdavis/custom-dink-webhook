@@ -264,12 +264,12 @@ describe('lootHandler', () => {
   });
 
   it.each([
-    [33665, 'Maggot egg (1/3,000)'],
-    [33667, 'Sickly maggot egg (1/2,500)'],
-    [33669, 'Warm maggot egg (1/1,250)'],
-    [33671, 'Pulsating maggot egg (1/500)'],
-    [33673, 'Wriggling maggot egg (1/10)'],
-    [33675, 'Writhing maggot egg (1/2)'],
+    [33665, 'Maggot egg'],
+    [33667, 'Sickly maggot egg'],
+    [33669, 'Warm maggot egg'],
+    [33671, 'Pulsating maggot egg'],
+    [33673, 'Wriggling maggot egg'],
+    [33675, 'Writhing maggot egg'],
   ])('posts egg %i as %s without recording it', async (id, label) => {
     const msgMap = new Map();
     const WEEKLY_RECAP_DB = makeWeeklyRecapDb();
@@ -304,7 +304,7 @@ describe('lootHandler', () => {
     );
 
     expect(firstMessage(msgMap)).toContain(
-      '**1x Wriggling maggot egg (1/10)** and **1x Whip (1.50M)**'
+      '**1x Wriggling maggot egg** and **1x Whip (1.50M)**'
     );
     const statement = WEEKLY_RECAP_DB.prepare.mock.results[0].value;
     expect(statement.bind).toHaveBeenCalledWith(

@@ -262,4 +262,58 @@ describe('lootHandler', () => {
     expect(logMessage).toContain("VALUES ('O''Brien'");
     consoleSpy.mockRestore();
   });
+
+  it.each([
+    [33665, 'Maggot egg (1/3,000)'],
+    [33667, 'Sickly maggot egg (1/2,500)'],
+    [33669, 'Warm maggot egg (1/1,250)'],
+    [33671, 'Pulsating maggot egg (1/500)'],
+    [33673, 'Wriggling maggot egg (1/10)'],
+    [33675, 'Writhing maggot egg (1/2)'],
+  ])('posts egg %i as %s without recording it', async (id, label) => {
+    const msgMap = new Map();
+    const WEEKLY_RECAP_DB = makeWeeklyRecapDb();
+    await lootHandler(
+      msgMap,
+      [{ id, name: 'Maggot egg', quantity: 1, priceEach: 0 }],
+      'Swap',
+      'Maggot King',
+      WEEKLY_RECAP_DB,
+      'url'
+    );
+
+    expect(firstMessage(msgMap)).toBe(
+      `**Swap** has received **1x ${label}** from **Maggot King!**`
+    );
+    expect(WEEKLY_RECAP_DB.prepare).not.toHaveBeenCalled();
+  });
+
+  it('posts an egg with a valuable drop but records only the valuable drop', async () => {
+    const msgMap = new Map();
+    const WEEKLY_RECAP_DB = makeWeeklyRecapDb();
+    await lootHandler(
+      msgMap,
+      [
+        { id: 33673, name: 'Maggot egg', quantity: 1, priceEach: 0 },
+        { id: 4151, name: 'Whip', quantity: 1, priceEach: 1_500_000 },
+      ],
+      'Swap',
+      'Maggot King',
+      WEEKLY_RECAP_DB,
+      'url'
+    );
+
+    expect(firstMessage(msgMap)).toContain(
+      '**1x Wriggling maggot egg (1/10)** and **1x Whip (1.50M)**'
+    );
+    const statement = WEEKLY_RECAP_DB.prepare.mock.results[0].value;
+    expect(statement.bind).toHaveBeenCalledWith(
+      'Swap',
+      1_500_000,
+      'Whip',
+      1_500_000,
+      'Maggot King',
+      expect.any(String)
+    );
+  });
 });

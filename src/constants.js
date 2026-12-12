@@ -135,6 +135,20 @@ export const RANK_MAP = {
 // deaths
 export const DEATH = 'DEATH';
 
+// loot
+// Every Maggot egg variant shares the name "Maggot egg", so they're told apart
+// by item id. Eggs are always posted, regardless of value. petRate is the pet
+// chance for a single egg of that variant.
+/** @type {Record<number, { name: string, petRate: string }>} */
+export const MAGGOT_EGGS = {
+  33665: { name: 'Maggot egg', petRate: '1/3,000' },
+  33667: { name: 'Sickly maggot egg', petRate: '1/2,500' },
+  33669: { name: 'Warm maggot egg', petRate: '1/1,250' },
+  33671: { name: 'Pulsating maggot egg', petRate: '1/500' },
+  33673: { name: 'Wriggling maggot egg', petRate: '1/10' },
+  33675: { name: 'Writhing maggot egg', petRate: '1/2' },
+};
+
 // chat
 export const PERSONAL_BEST = 'PERSONAL_BEST';
 // extra.type of a CHAT payload sent from clan chat
@@ -149,7 +163,6 @@ export const CHAT_MESSAGE_TYPES = {
   TOB_KIT: 'TOB_KIT',
   UNTRADEABLE_DROP: 'UNTRADEABLE_DROP',
   PURIFYING_SIGIL: 'PURIFYING_SIGIL',
-  MAGGOT_EGG: 'MAGGOT_EGG',
   RAID_SPECIAL_LOOT: 'RAID_SPECIAL_LOOT',
   BARRACUDA_TRIAL_PB: 'BARRACUDA_TRIAL_PB',
   KINGDOM: 'KINGDOM',
@@ -166,7 +179,6 @@ export const ITEM_BOSS_MAP = {
   Holy: 'Theatre of Blood: Hard Mode',
   Sanguine: 'Theatre of Blood: Hard Mode',
   Dust: 'Theatre of Blood: Hard Mode',
-  Maggot: 'Maggot King',
   Cabbage: 'Fractured Archive',
 };
 export const UNTRADEABLE_ITEMS = [
@@ -194,7 +206,6 @@ export const CHAT_REGEX = {
   BIG_FISH: /You catch an enormous (.+)!/,
   TOB_KITS:
     /.+ found something special: (Holy ornament kit|Sanguine ornament kit|Sanguine dust)/,
-  MAGGOT_EGG: /.+ received a drop: (Maggot egg).*/,
   RAID_SPECIAL_LOOT: /^(.+?) received special loot from a raid: (.+?)\.?$/,
   BARRACUDA_TRIAL_TIME_TEXT:
     /^(.+?) has achieved a new (Tempor Tantrum|Jubbly Jive|Gwenith Glide) (Swordfish|Marlin|Shark) personal best: (\d{1,2}:\d{2}(?:\.\d{2})?)/,

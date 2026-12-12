@@ -5,7 +5,7 @@ import {
   formatDate,
   runD1Write,
 } from './helperFunctions';
-import { LOOT } from '../constants';
+import { LOOT, MAGGOT_EGGS } from '../constants';
 
 const LOOT_THRESHOLD = 1_000_000;
 
@@ -63,6 +63,8 @@ async function recordLoot(
 
 /**
  * Formats qualifying loot drops into a message and records them for the recap.
+ * Drops over LOOT_THRESHOLD qualify, as do Maggot eggs of any value. Only drops
+ * over the threshold are recorded, so a cheap egg never counts towards the recap.
  * @param {Map<{ ID: string, URL: string }, string>} msgMap
  * @param {Array<{ id?: number, quantity: number, priceEach: number, name: string, criteria?: string[], rarity?: string|null }>} items
  * @param {string} playerName
@@ -81,16 +83,21 @@ async function lootHandler(
 ) {
   const validatedSource = customBossNames(source);
 
-  const qualifyingItems = items
+  const postedItems = items
     .map((item) => ({ ...item, totalValue: item.priceEach * item.quantity }))
-    .filter((item) => item.totalValue > LOOT_THRESHOLD);
+    .filter(
+      (item) => item.totalValue > LOOT_THRESHOLD || item.id in MAGGOT_EGGS
+    );
 
-  if (!qualifyingItems.length) return;
+  if (!postedItems.length) return;
 
-  const boldedItems = qualifyingItems.map(
-    (item) =>
-      `**${item.quantity}x ${item.name} ${formatValue(item.totalValue)}**`
-  );
+  const boldedItems = postedItems.map((item) => {
+    // Eggs show their pet chance in place of a value
+    const egg = MAGGOT_EGGS[item.id];
+    return egg
+      ? `**${item.quantity}x ${egg.name} (${egg.petRate})**`
+      : `**${item.quantity}x ${item.name} ${formatValue(item.totalValue)}**`;
+  });
 
   const msg = `**${playerName}** has received ${formatLists(
     boldedItems
@@ -98,12 +105,18 @@ async function lootHandler(
 
   msgMap.set({ ID: LOOT, URL }, msg);
 
-  await recordLoot(
-    WEEKLY_RECAP_DB,
-    playerName,
-    qualifyingItems,
-    validatedSource
+  const valuableItems = postedItems.filter(
+    (item) => item.totalValue > LOOT_THRESHOLD
   );
+
+  if (valuableItems.length) {
+    await recordLoot(
+      WEEKLY_RECAP_DB,
+      playerName,
+      valuableItems,
+      validatedSource
+    );
+  }
 
   return msgMap;
 }

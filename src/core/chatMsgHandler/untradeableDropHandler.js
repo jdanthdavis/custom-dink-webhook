@@ -11,7 +11,6 @@ export function untradeableDropHandler(message, playerName, msgMap, URL) {
   const vestigeMatch = message?.match(CHAT_REGEX.VESTIGE_TEXT);
   const untradeableMatch = message?.match(CHAT_REGEX.UNTRADEABLE_TEXT);
   const tobKitMatch = message?.match(CHAT_REGEX.TOB_KITS);
-  const maggotEggMatch = message?.match(CHAT_REGEX.MAGGOT_EGG);
   const raidLootMatch = message?.match(CHAT_REGEX.RAID_SPECIAL_LOOT);
 
   // Only fire when the achiever named in the broadcast is the reporting player
@@ -21,7 +20,6 @@ export function untradeableDropHandler(message, playerName, msgMap, URL) {
     !vestigeMatch &&
     !untradeableMatch &&
     !tobKitMatch &&
-    !maggotEggMatch &&
     !raidLootMatch
   )
     return;
@@ -56,7 +54,6 @@ export function untradeableDropHandler(message, playerName, msgMap, URL) {
       kind: 'vestige',
     },
     { match: tobKitMatch, id: CHAT_MESSAGE_TYPES.TOB_KIT },
-    { match: maggotEggMatch, id: CHAT_MESSAGE_TYPES.MAGGOT_EGG },
     { match: raidLootMatch, id: CHAT_MESSAGE_TYPES.RAID_SPECIAL_LOOT },
     { match: untradeableMatch, id: CHAT_MESSAGE_TYPES.UNTRADEABLE_DROP },
   ];

@@ -92,10 +92,10 @@ async function lootHandler(
   if (!postedItems.length) return;
 
   const boldedItems = postedItems.map((item) => {
-    // Eggs show their pet chance in place of a value
-    const egg = MAGGOT_EGGS[item.id];
-    return egg
-      ? `**${item.quantity}x ${egg.name} (${egg.petRate})**`
+    // Eggs show their variant name and no value
+    const eggName = MAGGOT_EGGS[item.id];
+    return eggName
+      ? `**${item.quantity}x ${eggName}**`
       : `**${item.quantity}x ${item.name} ${formatValue(item.totalValue)}**`;
   });
 

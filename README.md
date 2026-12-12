@@ -93,7 +93,7 @@ Formats a completed-clue notification listing the clue tier, count, and rewards.
 
 ## [lootHandler](https://github.com/jdanthdavis/custom-dink-webhook/blob/main/src/core/lootHandler.js)
 
-Notifies on loot drops whose total value (`quantity × priceEach`) exceeds 1,000,000 gp. Maggot eggs are the exception: every variant (matched by item id, see `MAGGOT_EGGS` in `constants.js`) is posted whatever its value, showing that egg's pet chance instead of a value, but only counts towards `loot_totals` if it clears the threshold.
+Notifies on loot drops whose total value (`quantity × priceEach`) exceeds 1,000,000 gp. Maggot eggs are the exception: every variant (matched by item id, see `MAGGOT_EGGS` in `constants.js`) is posted whatever its value, showing the variant name and no value, but only counts towards `loot_totals` if it clears the threshold.
 
 ### Storage
 

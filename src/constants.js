@@ -137,16 +137,15 @@ export const DEATH = 'DEATH';
 
 // loot
 // Every Maggot egg variant shares the name "Maggot egg", so they're told apart
-// by item id. Eggs are always posted, regardless of value. petRate is the pet
-// chance for a single egg of that variant.
-/** @type {Record<number, { name: string, petRate: string }>} */
+// by item id. Eggs are always posted, regardless of value.
+/** @type {Record<number, string>} */
 export const MAGGOT_EGGS = {
-  33665: { name: 'Maggot egg', petRate: '1/3,000' },
-  33667: { name: 'Sickly maggot egg', petRate: '1/2,500' },
-  33669: { name: 'Warm maggot egg', petRate: '1/1,250' },
-  33671: { name: 'Pulsating maggot egg', petRate: '1/500' },
-  33673: { name: 'Wriggling maggot egg', petRate: '1/10' },
-  33675: { name: 'Writhing maggot egg', petRate: '1/2' },
+  33665: 'Maggot egg',
+  33667: 'Sickly maggot egg',
+  33669: 'Warm maggot egg',
+  33671: 'Pulsating maggot egg',
+  33673: 'Wriggling maggot egg',
+  33675: 'Writhing maggot egg',
 };
 
 // chat

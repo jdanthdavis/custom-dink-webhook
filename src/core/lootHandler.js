@@ -63,8 +63,9 @@ async function recordLoot(
 
 /**
  * Formats qualifying loot drops into a message and records them for the recap.
- * Drops over LOOT_THRESHOLD qualify, as do Maggot eggs of any value. Only drops
- * over the threshold are recorded, so a cheap egg never counts towards the recap.
+ * Drops over LOOT_THRESHOLD qualify, as do the eggs in MAGGOT_EGGS at any
+ * value. Only drops over the threshold are recorded, so a cheap egg never
+ * counts towards the recap.
  * @param {Map<{ ID: string, URL: string }, string>} msgMap
  * @param {Array<{ id?: number, quantity: number, priceEach: number, name: string, criteria?: string[], rarity?: string|null }>} items
  * @param {string} playerName

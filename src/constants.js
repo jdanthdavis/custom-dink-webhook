@@ -137,12 +137,9 @@ export const DEATH = 'DEATH';
 
 // loot
 // Every Maggot egg variant shares the name "Maggot egg", so they're told apart
-// by item id. Eggs are always posted, regardless of value.
+// by item id. Only the variants listed here are posted, regardless of value.
 /** @type {Record<number, string>} */
 export const MAGGOT_EGGS = {
-  33665: 'Maggot egg',
-  33667: 'Sickly maggot egg',
-  33669: 'Warm maggot egg',
   33671: 'Pulsating maggot egg',
   33673: 'Wriggling maggot egg',
   33675: 'Writhing maggot egg',

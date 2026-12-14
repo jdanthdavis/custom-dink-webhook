@@ -264,9 +264,6 @@ describe('lootHandler', () => {
   });
 
   it.each([
-    [33665, 'Maggot egg'],
-    [33667, 'Sickly maggot egg'],
-    [33669, 'Warm maggot egg'],
     [33671, 'Pulsating maggot egg'],
     [33673, 'Wriggling maggot egg'],
     [33675, 'Writhing maggot egg'],
@@ -285,6 +282,22 @@ describe('lootHandler', () => {
     expect(firstMessage(msgMap)).toBe(
       `**Swap** has received **1x ${label}** from **Maggot King!**`
     );
+    expect(WEEKLY_RECAP_DB.prepare).not.toHaveBeenCalled();
+  });
+
+  it.each([33665, 33667, 33669])('ignores egg %i', async (id) => {
+    const msgMap = new Map();
+    const WEEKLY_RECAP_DB = makeWeeklyRecapDb();
+    await lootHandler(
+      msgMap,
+      [{ id, name: 'Maggot egg', quantity: 1, priceEach: 0 }],
+      'Swap',
+      'Maggot King',
+      WEEKLY_RECAP_DB,
+      'url'
+    );
+
+    expect(msgMap.size).toBe(0);
     expect(WEEKLY_RECAP_DB.prepare).not.toHaveBeenCalled();
   });
 
